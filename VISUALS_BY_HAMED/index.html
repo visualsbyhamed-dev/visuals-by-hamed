@@ -69,49 +69,43 @@ svg.i-fill,.soc .i.i-fill{fill:currentColor;stroke:none}
 
 #rock{position:fixed;inset:0;z-index:0;width:100%;height:100%}
 .texture{position:fixed;inset:0;z-index:1;background:center/cover no-repeat}
-/* ═══ روبان‌های نور طلایی لغزان — الهام از روبان‌های ابریشمی و هاله‌ی هدر ═══
-   زیر همه‌ی لایه‌ها (z:1 · پرده z:2 · محتوا z:3) · روبان پهن با لبه‌های درخشان + رشته‌ی همراه + هاله‌ی نرم · لغزش از بالا به پایین */
+/* ═══ رودخانه‌ی نور طلایی — بازسازی زنده‌ی تصویر «روبان طلایی مایع» ═══
+   زیر همه‌ی لایه‌ها (z:1 · پرده z:2 · محتوا z:3) · موج S از بالا به پایین مثل تصویر مرجع:
+   هسته‌ی کرمِ داغ + بدنه‌ی طلایی + هاله‌ی کهربایی + پالس نورِ در حال جریان + جرقه‌های طلا */
 .lightfalls{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;mix-blend-mode:screen}
 .lightfalls::before{content:"";position:absolute;inset:0;
   background:
-   radial-gradient(52% 40% at 90% -8%,rgba(248,227,163,.2),rgba(232,184,75,.09) 50%,transparent 75%),
-   radial-gradient(30% 24% at 2% -5%,rgba(248,227,163,.09),transparent 70%),
-   radial-gradient(26% 34% at 100% 42%,rgba(232,184,75,.07),transparent 72%)}
-.lightfalls i{position:absolute;top:-115vh;left:var(--lf-l,18vw);width:var(--lf-w,260px);height:115vh;will-change:transform;
-  rotate:var(--rot,0deg);opacity:var(--op,.9);
-  background:linear-gradient(90deg,transparent 0%,rgba(232,184,75,.07) 26%,rgba(248,227,163,.16) 50%,rgba(232,184,75,.07) 74%,transparent 100%);
-  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 10%,#000 90%,transparent 100%);
-  mask-image:linear-gradient(180deg,transparent 0%,#000 10%,#000 90%,transparent 100%);
-  animation:lf-slide var(--ts,30s) linear var(--d,0s) infinite}
-/* بدنه‌ی روبان: نوار پهن با دو لبه‌ی درخشان — جلوه‌ی ابریشم */
-.lightfalls i::before{content:"";position:absolute;top:0;bottom:0;left:6%;right:6%;
-  background:linear-gradient(90deg,
-   transparent 0%,rgba(184,134,11,.07) 14%,rgba(232,184,75,.2) 32%,
-   rgba(255,244,214,.5) 44%,rgba(248,227,163,.16) 52%,rgba(232,184,75,.1) 60%,
-   rgba(255,244,214,.44) 70%,rgba(232,184,75,.17) 84%,transparent 100%);
-  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 12%,#000 88%,transparent 100%);
-  mask-image:linear-gradient(180deg,transparent 0%,#000 12%,#000 88%,transparent 100%);
-  filter:blur(7px);
-  animation:lf-sway var(--swt,15s) ease-in-out var(--swd,0s) infinite alternate,lf-shine 6.5s ease-in-out var(--shd,0s) infinite alternate}
-/* رشته‌ی همراه: روبان دوم باریک‌تر و کم‌رنگ‌تر، با sway معکوس */
-.lightfalls i::after{content:"";position:absolute;top:0;bottom:0;left:-14%;width:30%;
-  background:linear-gradient(90deg,
-   transparent 0%,rgba(232,184,75,.14) 34%,rgba(255,244,214,.34) 52%,rgba(232,184,75,.12) 72%,transparent 100%);
-  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 86%,transparent 100%);
-  mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 86%,transparent 100%);
-  filter:blur(6px);
-  animation:lf-sway var(--swt2,19s) ease-in-out var(--swd2,-6s) infinite alternate-reverse}
-.lightfalls .lf-strong::before{background:linear-gradient(90deg,
-   transparent 0%,rgba(184,134,11,.09) 12%,rgba(232,184,75,.26) 30%,
-   rgba(255,244,214,.62) 43%,rgba(248,227,163,.2) 52%,rgba(232,184,75,.13) 61%,
-   rgba(255,244,214,.55) 71%,rgba(232,184,75,.22) 86%,transparent 100%)}
-.lightfalls .lf-strong::after{background:linear-gradient(90deg,
-   transparent 0%,rgba(232,184,75,.18) 34%,rgba(255,244,214,.44) 52%,rgba(232,184,75,.16) 72%,transparent 100%)}
-@keyframes lf-slide{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,230vh,0)}}
-@keyframes lf-sway{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
-@keyframes lf-shine{from{opacity:.82}to{opacity:1}}
-@media (max-width:700px){.lightfalls i{width:calc(var(--lf-w) * .6);opacity:calc(var(--op) * .85)}}
-@media (prefers-reduced-motion:reduce){.lightfalls i,.lightfalls i::before,.lightfalls i::after{display:none}}
+   radial-gradient(52% 40% at 88% -8%,rgba(248,227,163,.18),rgba(232,184,75,.08) 50%,transparent 75%),
+   radial-gradient(30% 24% at 2% -5%,rgba(248,227,163,.08),transparent 70%),
+   radial-gradient(26% 34% at 100% 42%,rgba(232,184,75,.06),transparent 72%)}
+.lightfalls svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* لایه‌های روبان: هاله‌ی کهربایی پهن → بدنه‌ی طلایی → هسته‌ی کرم → لبه‌ی درخشان → پالس جاری */
+.lightfalls .lf-halo{fill:none;stroke:#904800;stroke-width:150;filter:blur(28px);opacity:.22;
+  animation:lf-breathe 11s ease-in-out infinite alternate}
+.lightfalls .lf-body{fill:none;stroke:url(#lfBodyG);stroke-width:56;filter:blur(6px);opacity:.68;
+  animation:lf-breathe 9s ease-in-out -3s infinite alternate}
+.lightfalls .lf-glowcore{fill:none;stroke:url(#lfCoreG);stroke-width:26;filter:blur(8px);opacity:.34}
+.lightfalls .lf-core{fill:none;stroke:url(#lfCoreG);stroke-width:14;filter:blur(1.8px);opacity:.88}
+.lightfalls .lf-edge{fill:none;stroke:url(#lfCoreG);stroke-width:4;filter:blur(.6px);opacity:.95}
+.lightfalls .lf-pulse{fill:none;stroke:#FFF7DE;stroke-width:7;filter:blur(1px);stroke-linecap:round;opacity:1;
+  stroke-dasharray:96 520;animation:lf-flow 9s linear infinite}
+.lightfalls .lf-pulse.p2{stroke-width:4.6;opacity:.7;animation-duration:13s;animation-delay:-5s}
+.lightfalls .lf-pulse.p3{stroke-width:5.6;opacity:.8;animation-duration:11s;animation-delay:-8s}
+/* تاب نرم روبان — مثل موج آرام ابریشم */
+.lightfalls .lf-sway{animation:lf-sway 17s ease-in-out infinite alternate}
+.lightfalls .lf-sway.s2{animation-duration:23s;animation-delay:-8s}
+/* جرقه‌ها و حباب‌های طلایی دور روبان (عناصر HTML، بدون اعوجاج) */
+.lightfalls .spk{position:absolute;left:var(--sx,60%);top:var(--sy,40%);width:var(--sr,2.5px);height:var(--sr,2.5px);
+  border-radius:50%;background:radial-gradient(circle,#FFF7DE 0%,#E8B84B 55%,transparent 72%);
+  opacity:0;animation:spk-tw var(--st,5.5s) ease-in-out var(--sd,0s) infinite}
+.lightfalls .spk.big{filter:blur(1px)}
+@keyframes lf-flow{to{stroke-dashoffset:-616}}
+@keyframes lf-sway{from{transform:translateX(-13px)}to{transform:translateX(13px)}}
+@keyframes lf-breathe{from{opacity:.72}to{opacity:1}}
+@keyframes spk-tw{0%,100%{opacity:.08;transform:translate3d(0,0,0)}50%{opacity:.9;transform:translate3d(4px,-11px,0)}}
+@media (max-width:700px){.lightfalls{opacity:.92}.lightfalls .lf-halo{stroke-width:100}.lightfalls .lf-body{stroke-width:42}.lightfalls .lf-glowcore{stroke-width:20}.lightfalls .lf-core{stroke-width:12}}
+@media (prefers-reduced-motion:reduce){.lightfalls .lf-pulse,.lightfalls .lf-sway,.lightfalls .spk{display:none;
+  animation:none}}
 .aurora{position:fixed;inset:0;z-index:1;pointer-events:none;
   background:
    radial-gradient(55% 38% at 78% 88%,rgba(232,184,75,.10),transparent 70%),
@@ -538,8 +532,62 @@ html[dir="ltr"] #hero .hs-brand{direction:ltr}
 <canvas id="rock" aria-hidden="true"></canvas>
 <div class="texture" aria-hidden="true" style="background-image:url('assets/texture.webp')"></div>
 <div class="lightfalls" aria-hidden="true">
-  <i style="--lf-l:12vw;--lf-w:240px;--rot:7deg;--op:.85;--ts:34s;--d:-24s;--swd:-4s;--swd2:-2s"></i>
-  <i class="lf-strong" style="--lf-l:68vw;--lf-w:320px;--rot:-8deg;--op:1;--ts:28s;--d:-11s;--swd:0s;--swd2:-9s"></i>
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="none" focusable="false">
+    <defs>
+      <linearGradient id="lfBodyG" gradientUnits="userSpaceOnUse" x1="690" y1="0" x2="1180" y2="0">
+        <stop offset="0" stop-color="#6D3301"/>
+        <stop offset=".26" stop-color="#904800"/>
+        <stop offset=".5" stop-color="#C07818"/>
+        <stop offset=".72" stop-color="#E8B84B"/>
+        <stop offset="1" stop-color="#8A5A14"/>
+      </linearGradient>
+      <linearGradient id="lfCoreG" gradientUnits="userSpaceOnUse" x1="690" y1="0" x2="1180" y2="0">
+        <stop offset="0" stop-color="#F6EE9D" stop-opacity=".25"/>
+        <stop offset=".3" stop-color="#FCEC8C"/>
+        <stop offset=".55" stop-color="#FFF7DE"/>
+        <stop offset=".8" stop-color="#F8E3A3"/>
+        <stop offset="1" stop-color="#F6EE9D" stop-opacity=".2"/>
+      </linearGradient>
+    </defs>
+    <!-- روبان اصلی: موج S مثل تصویر — از بالا (راست‌وسط) به پایین -->
+    <g class="lf-sway" opacity=".95">
+      <path class="lf-halo" vector-effect="non-scaling-stroke" d="M1040,-70 C990,120 780,180 770,340 C762,470 1090,470 1090,620 C1090,760 920,790 880,970"/>
+      <path class="lf-halo" vector-effect="non-scaling-stroke" opacity=".7" d="M1070,-70 C1020,130 810,210 800,360 C792,490 1120,490 1110,630 C1102,770 950,800 910,970"/>
+      <path class="lf-body" vector-effect="non-scaling-stroke" d="M1040,-70 C990,120 780,180 770,340 C762,470 1090,470 1090,620 C1090,760 920,790 880,970"/>
+      <path class="lf-glowcore" vector-effect="non-scaling-stroke" d="M1040,-70 C990,120 780,180 770,340 C762,470 1090,470 1090,620 C1090,760 920,790 880,970"/>
+      <path class="lf-core" vector-effect="non-scaling-stroke" d="M1040,-70 C990,120 780,180 770,340 C762,470 1090,470 1090,620 C1090,760 920,790 880,970"/>
+      <path class="lf-edge" vector-effect="non-scaling-stroke" d="M1070,-70 C1020,130 810,210 800,360 C792,490 1120,490 1110,630 C1102,770 950,800 910,970"/>
+      <path class="lf-edge" vector-effect="non-scaling-stroke" opacity=".6" d="M1012,-70 C966,115 756,172 748,330 C742,458 1058,456 1064,612 C1068,748 894,782 854,970"/>
+      <path class="lf-pulse" vector-effect="non-scaling-stroke" d="M1040,-70 C990,120 780,180 770,340 C762,470 1090,470 1090,620 C1090,760 920,790 880,970"/>
+      <path class="lf-pulse p2" vector-effect="non-scaling-stroke" d="M1070,-70 C1020,130 810,210 800,360 C792,490 1120,490 1110,630 C1102,770 950,800 910,970"/>
+    </g>
+    <!-- روبان پژواک: باریک و کم‌رنگ در سمت مقابل، مثل بازتاب دودزر -->
+    <g class="lf-sway s2" opacity=".6">
+      <path class="lf-halo" vector-effect="non-scaling-stroke" opacity=".8" d="M310,-70 C262,160 182,300 202,470 C222,640 332,690 362,840 C382,930 352,990 342,1030"/>
+      <path class="lf-body" vector-effect="non-scaling-stroke" opacity=".55" d="M310,-70 C262,160 182,300 202,470 C222,640 332,690 362,840 C382,930 352,990 342,1030"/>
+      <path class="lf-glowcore" vector-effect="non-scaling-stroke" opacity=".5" d="M310,-70 C262,160 182,300 202,470 C222,640 332,690 362,840 C382,930 352,990 342,1030"/>
+      <path class="lf-core" vector-effect="non-scaling-stroke" opacity=".5" d="M310,-70 C262,160 182,300 202,470 C222,640 332,690 362,840 C382,930 352,990 342,1030"/>
+      <path class="lf-pulse p3" vector-effect="non-scaling-stroke" d="M310,-70 C262,160 182,300 202,470 C222,640 332,690 362,840 C382,930 352,990 342,1030"/>
+    </g>
+  </svg>
+  <!-- جرقه‌ها و حباب‌های طلا — چیده‌شده دور مسیر روبان مثل تصویر -->
+  <i class="spk" style="--sx:56%;--sy:14%;--sr:3.2px;--sd:-1s"></i>
+  <i class="spk" style="--sx:63%;--sy:22%;--sr:2.6px;--sd:-3s"></i>
+  <i class="spk" style="--sx:50%;--sy:31%;--sr:3.6px;--sd:-2s"></i>
+  <i class="spk" style="--sx:59%;--sy:41%;--sr:2.8px;--st:6.5s;--sd:-4s"></i>
+  <i class="spk" style="--sx:65%;--sy:52%;--sr:3.4px;--sd:-2.5s"></i>
+  <i class="spk" style="--sx:53%;--sy:59%;--sr:2.6px;--st:7s;--sd:-6s"></i>
+  <i class="spk" style="--sx:48%;--sy:67%;--sr:4px;--sd:-1.5s"></i>
+  <i class="spk" style="--sx:57%;--sy:75%;--sr:3px;--st:6s;--sd:-5s"></i>
+  <i class="spk" style="--sx:52%;--sy:86%;--sr:3.4px;--sd:-3.5s"></i>
+  <i class="spk" style="--sx:61%;--sy:93%;--sr:2.8px;--st:7.5s;--sd:-7s"></i>
+  <i class="spk" style="--sx:44%;--sy:47%;--sr:2.4px;--st:7.2s;--sd:-3.2s"></i>
+  <i class="spk" style="--sx:70%;--sy:38%;--sr:2.2px;--st:6.8s;--sd:-5.4s"></i>
+  <i class="spk" style="--sx:19%;--sy:34%;--sr:2.6px;--st:8s;--sd:-4.5s"></i>
+  <i class="spk" style="--sx:80%;--sy:63%;--sr:3px;--st:8.5s;--sd:-6.5s"></i>
+  <i class="spk big" style="--sx:47%;--sy:24%;--sr:6px;--st:9s;--sd:-2s"></i>
+  <i class="spk big" style="--sx:66%;--sy:70%;--sr:6.5px;--st:10s;--sd:-8s"></i>
+  <i class="spk big" style="--sx:55%;--sy:80%;--sr:5px;--st:11s;--sd:-4s"></i>
 </div>
 <div class="aurora" aria-hidden="true"></div>
 <div class="veil" aria-hidden="true"></div>
@@ -1183,7 +1231,7 @@ function paintRock(){
 paintRock();
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{paintRock();layoutTL();},250)});
 
-/* هاله‌های نور لغزان در div.lightfalls با CSS اجرا می‌شوند: نرم، سبک و هماهنگ با پروانه */
+/* رودخانه‌ی نور طلایی در div.lightfalls با SVG+CSS اجرا می‌شود: بدون جاوااسکریپت، سبک و هماهنگ با پروانه */
 
 /* ═══ نور دنبال‌کننده + غبار ═══ */
 const glow=$('#glow');
