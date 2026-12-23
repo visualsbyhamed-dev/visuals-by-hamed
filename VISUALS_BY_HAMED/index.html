@@ -28,7 +28,7 @@
 <link rel="alternate" hreflang="en" href="https://visualsbyhamed.ir/?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://visualsbyhamed.ir/">
 <link rel="preload" as="image" href="assets/moth.webp" fetchpriority="high">
-<link rel="preload" as="image" href="assets/texture.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/bg-goldenveins.webp" fetchpriority="high">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23E8B84B' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23E8B84B'/%3E%3C/svg%3E">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/vazirmatn-arabic.woff2" crossorigin>
 <style>
@@ -69,49 +69,7 @@ svg.i-fill,.soc .i.i-fill{fill:currentColor;stroke:none}
 
 #rock{position:fixed;inset:0;z-index:0;width:100%;height:100%}
 .texture{position:fixed;inset:0;z-index:1;background:center/cover no-repeat}
-/* ═══ رودخانه‌ی نور طلایی — بازسازی زنده‌ی تصویر «روبان طلایی مایع» ═══
-   زیر همه‌ی لایه‌ها (z:1 · پرده z:2 · محتوا z:3) · موج S از بالا به پایین مثل تصویر مرجع:
-   هسته‌ی کرمِ داغ + بدنه‌ی طلایی + هاله‌ی کهربایی + پالس نورِ در حال جریان + جرقه‌های طلا */
-.lightfalls{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;mix-blend-mode:screen}
-.lightfalls::before{content:"";position:absolute;inset:0;
-  background:
-   radial-gradient(52% 40% at 88% -8%,rgba(248,227,163,.18),rgba(232,184,75,.08) 50%,transparent 75%),
-   radial-gradient(30% 24% at 2% -5%,rgba(248,227,163,.08),transparent 70%),
-   radial-gradient(26% 34% at 100% 42%,rgba(232,184,75,.06),transparent 72%)}
-.lightfalls svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-/* لایه‌های روبان: هاله‌ی کهربایی پهن → بدنه‌ی طلایی → هسته‌ی کرم → لبه‌ی درخشان → پالس جاری */
-.lightfalls .lf-halo{fill:none;stroke:#904800;stroke-width:150;filter:blur(28px);opacity:.22;
-  animation:lf-breathe 11s ease-in-out infinite alternate}
-.lightfalls .lf-body{fill:none;stroke:url(#lfBodyG);stroke-width:56;filter:blur(6px);opacity:.68;
-  animation:lf-breathe 9s ease-in-out -3s infinite alternate}
-.lightfalls .lf-glowcore{fill:none;stroke:url(#lfCoreG);stroke-width:26;filter:blur(8px);opacity:.34}
-.lightfalls .lf-core{fill:none;stroke:url(#lfCoreG);stroke-width:14;filter:blur(1.8px);opacity:.88}
-.lightfalls .lf-edge{fill:none;stroke:url(#lfCoreG);stroke-width:4;filter:blur(.6px);opacity:.95}
-.lightfalls .lf-pulse{fill:none;stroke:#FFF7DE;stroke-width:7;filter:blur(1px);stroke-linecap:round;opacity:1;
-  stroke-dasharray:96 520;animation:lf-flow 9s linear infinite}
-.lightfalls .lf-pulse.p2{stroke-width:4.6;opacity:.7;animation-duration:13s;animation-delay:-5s}
-.lightfalls .lf-pulse.p3{stroke-width:5.6;opacity:.8;animation-duration:11s;animation-delay:-8s}
-/* تاب نرم روبان — مثل موج آرام ابریشم */
-.lightfalls .lf-sway{animation:lf-sway 17s ease-in-out infinite alternate}
-.lightfalls .lf-sway.s2{animation-duration:23s;animation-delay:-8s}
-/* جرقه‌ها و حباب‌های طلایی دور روبان (عناصر HTML، بدون اعوجاج) */
-.lightfalls .spk{position:absolute;left:var(--sx,60%);top:var(--sy,40%);width:var(--sr,2.5px);height:var(--sr,2.5px);
-  border-radius:50%;background:radial-gradient(circle,#FFF7DE 0%,#E8B84B 55%,transparent 72%);
-  opacity:0;animation:spk-tw var(--st,5.5s) ease-in-out var(--sd,0s) infinite}
-.lightfalls .spk.big{filter:blur(1px)}
-@keyframes lf-flow{to{stroke-dashoffset:-616}}
-@keyframes lf-sway{from{transform:translateX(-13px)}to{transform:translateX(13px)}}
-@keyframes lf-breathe{from{opacity:.72}to{opacity:1}}
-@keyframes spk-tw{0%,100%{opacity:.08;transform:translate3d(0,0,0)}50%{opacity:.9;transform:translate3d(4px,-11px,0)}}
-@media (max-width:700px){.lightfalls{opacity:.92}.lightfalls .lf-halo{stroke-width:100}.lightfalls .lf-body{stroke-width:42}.lightfalls .lf-glowcore{stroke-width:20}.lightfalls .lf-core{stroke-width:12}}
-@media (prefers-reduced-motion:reduce){.lightfalls .lf-pulse,.lightfalls .lf-sway,.lightfalls .spk{display:none;
-  animation:none}}
-.aurora{position:fixed;inset:0;z-index:1;pointer-events:none;
-  background:
-   radial-gradient(55% 38% at 78% 88%,rgba(232,184,75,.10),transparent 70%),
-   radial-gradient(45% 30% at 12% 92%,rgba(232,184,75,.08),transparent 70%);
-  animation:aur 14s ease-in-out infinite alternate}
-@keyframes aur{from{opacity:.5;transform:translateY(0)}to{opacity:1;transform:translateY(-16px)}}
+/* پس‌زمینه: تصویر «رگه‌های طلایی روی مرمر سیاه» (Golden Veins) — بدون افکت نور متحرک */
 .veil{position:fixed;inset:0;z-index:2;pointer-events:none;
   background:radial-gradient(1300px 900px at 50% 22%,rgba(24,17,6,.02) 0%,rgba(10,9,8,.42) 62%,rgba(7,6,5,.74) 100%)}
 header,main,footer,.mnav{position:relative;z-index:3}
@@ -233,6 +191,13 @@ section{padding-block:clamp(80px,11vh,130px)}
 .shead p.sub{color:var(--text2);max-width:62ch;margin-top:14px}
 
 .pgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(22px,2.8vw,34px)}
+/* بخش‌بندی نمونه‌کارها */
+.cfbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 34px}
+.cfbtn{font:inherit;font-size:13.5px;color:var(--text2);background:rgba(11,10,8,.55);border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:color .3s,border-color .3s,transform .3s var(--ease),box-shadow .3s}
+.cfbtn:hover{color:var(--text);border-color:var(--line2);transform:translateY(-1px)}
+.cfbtn.on{background:linear-gradient(180deg,var(--champ),var(--gold));color:#241A06;font-weight:700;border-color:transparent;box-shadow:0 4px 18px rgba(232,184,75,.22)}
+.cfbtn .cn{font-size:11px;opacity:.72}
+@media (max-width:700px){.cfbtn{font-size:12.5px;padding:8px 14px}}
 .pcard{position:relative;width:min(330px,86vw);border-radius:14px;padding:14px;overflow:hidden;
   background:linear-gradient(180deg,#141109,#0C0A07);border:1px solid rgba(232,184,75,.35);
   box-shadow:0 24px 60px rgba(0,0,0,.5);
@@ -449,7 +414,7 @@ html.js [data-reveal].in{opacity:1;transform:none}
 }
 
 /* ═══ VBH Premium hero — inspired by the approved wide banner ═══ */
-.texture{background-image:url('assets/texture.webp');background-position:center center;background-size:cover;opacity:.96}
+.texture{background-image:url('assets/bg-goldenveins.webp');background-position:center center;background-size:cover;opacity:.96}
 #hero{min-height:100svh;padding-top:112px;padding-bottom:88px;isolation:isolate}
 #hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:
  radial-gradient(ellipse at 20% 48%,rgba(235,157,36,.13),transparent 38%),
@@ -524,72 +489,13 @@ html[dir="ltr"] #hero .hs-brand{direction:ltr}
 
 </style>
 <!-- SEO: دامنه‌ی نهایی visualsbyhamed.ir — canonical و متاهای مطلق فعال‌اند؛ روی این بخش فقط با هماهنگی تغییر داده شود -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://visualsbyhamed.ir/#person","name":"Hamed Seifi","alternateName":"Visuals By Hamed","url":"https://visualsbyhamed.ir/","email":"mailto:visualsbyhamed@gmail.com","telephone":"+989109697567","jobTitle":"Motion Graphics & AI Video Producer","knowsLanguage":["fa","en"],"sameAs":["https://www.aparat.com/Visuals_By_HameD","https://www.instagram.com/visualsbyhamed","https://t.me/visualsbyhamed","https://eitaa.com/visualsbyhamed"]},{"@type":"WebSite","@id":"https://visualsbyhamed.ir/#website","url":"https://visualsbyhamed.ir/","name":"Visuals By Hamed","alternateName":"M.O.T.H — Melody Of The Heart","inLanguage":["fa","en"],"publisher":{"@id":"https://visualsbyhamed.ir/#person"}},{"@type":"ItemList","@id":"https://visualsbyhamed.ir/#work","name":"نمونه‌کارهای منتخب","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"VideoObject","name":"You Made Me This Way (موزیک ویدیو)","description":"موزیک‌ویدیوی سینمایی با فضای تاریک، احساسی و دراماتیک برای ترانهٔ You Made Me This Way؛ تبدیل حس موسیقی به روایت تصویری با تولید تصویر و ویدئو با هوش مصنوعی، طراحی صحنه، تدوین و هماهنگی با موسیقی.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-youmademe.webp","url":"https://www.aparat.com/v/pyr5eo8","embedUrl":"https://www.aparat.com/video/video/embed/videohash/pyr5eo8/vt/frame"}},{"@type":"ListItem","position":2,"item":{"@type":"VideoObject","name":"سمنوی سبزی مارکت (تیزر تبلیغاتی)","description":"تیزر تبلیغاتی معرفی سمنوی خانگی سبزی مارکت؛ از ایده‌پردازی و طراحی فضای بصری تا تولید تصویر و ویدئو با هوش مصنوعی، جان‌بخشی به صحنه‌ها، ساخت موسیقی و تدوین.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-samanu.webp","url":"https://www.aparat.com/v/wmzw8ff","embedUrl":"https://www.aparat.com/video/video/embed/videohash/wmzw8ff/vt/frame"}},{"@type":"ListItem","position":3,"item":{"@type":"VideoObject","name":"فلافل سلف‌سرویس (تیزر تبلیغاتی)","description":"تیزر تبلیغاتی معرفی ایدهٔ فلافل سلف‌سرویس؛ جایی که مشتری فلافل‌ها، مخلفات و سس را خودش انتخاب می‌کند. تولید با تصاویر هوش مصنوعی، طراحی صدا و تدوین.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-falafel.webp","url":"https://www.aparat.com/v/sxumy19","embedUrl":"https://www.aparat.com/video/video/embed/videohash/sxumy19/vt/frame"}},{"@type":"ListItem","position":4,"item":{"@type":"VideoObject","name":"ای ایران — سرزمین ریشه‌ها (موزیک ویدیو)","description":"روایتی حماسی با حال‌وهوای موسیقی سنتی ایرانی و تصاویری از شکوه معماری تخت جمشید؛ تولید موسیقی و تصویر با هوش مصنوعی و تدوین و موشن‌گرافیک.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-persepolis-v2.webp","url":"https://www.aparat.com/v/lghjbt7","embedUrl":"https://www.aparat.com/video/video/embed/videohash/lghjbt7/vt/frame"}},{"@type":"ListItem","position":5,"item":{"@type":"VideoObject","name":"M.O.T.H — نوای دل (موزیک ویدیو)","description":"اولین موزیک ویدیوی برند Visuals By Hamed؛ روایتِ تصویریِ ترانهٔ «نوای دل»: خونه‌ای که با رفتنِ تو ساکت شد، عکسی که هنوز نگاهش می‌کنم و دلی که هنوز به اسمِ تو گیره؛ با تصاویر هوش مصنوعی، تدوین ریتمیک و امضای طلایی پروانهٔ M.O.T.H.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-melody.webp","url":"https://www.aparat.com/v/anibjia","embedUrl":"https://www.aparat.com/video/video/embed/videohash/anibjia/vt/frame"}},{"@type":"ListItem","position":6,"item":{"@type":"VideoObject","name":"سبزی مارکت","description":"روایتی تصویری از تازگی و مسیر رسیدن محصولات تازه از مزرعه تا سفره.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-market.webp","url":"https://www.aparat.com/v/suw377q","embedUrl":"https://www.aparat.com/video/video/embed/videohash/suw377q/vt/frame"}},{"@type":"ListItem","position":7,"item":{"@type":"VideoObject","name":"فست‌فود","description":"تدوین خلاقانه، نماهای اشتهابرانگیز و حرکت دوربین؛ حس تازگی یک تجربه‌ی خوشمزه.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-fastfood.webp","url":"https://www.aparat.com/v/amp6ka1","embedUrl":"https://www.aparat.com/video/video/embed/videohash/amp6ka1/vt/frame"}},{"@type":"ListItem","position":8,"item":{"@type":"VideoObject","name":"دعای کمیل","description":"روایتی سینمایی و معنوی از دعای کمیل؛ بندگی، امید و آرامش در قاب تصویر.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-kumayl.webp","url":"https://www.aparat.com/v/goxv536","embedUrl":"https://www.aparat.com/video/video/embed/videohash/goxv536/vt/frame"}},{"@type":"ListItem","position":9,"item":{"@type":"VideoObject","name":"برگاموت — چای شمالی","description":"از ایده و سناریو با هوش مصنوعی تا تایپوگرافی متحرک و تدوین نهایی؛ طعم اصالت در قاب تصویر.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-tea.webp","url":"https://www.aparat.com/v/kku4s40","embedUrl":"https://www.aparat.com/video/video/embed/videohash/kku4s40/vt/frame"}},{"@type":"ListItem","position":10,"item":{"@type":"VideoObject","name":"LOVE","description":"سفری تصویری و مفهومی به دنیای عشق، ایمان و مقاومت؛ داستانی پنهان در دل یک واژه.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-love.webp","url":"https://www.aparat.com/v/bia5i99","embedUrl":"https://www.aparat.com/video/video/embed/videohash/bia5i99/vt/frame"}},{"@type":"ListItem","position":11,"item":{"@type":"VideoObject","name":"از ایده تا واقعیت","description":"مسیر کامل خلق اثر — از جرقه‌ی اولیه‌ی ایده تا ساخت فیلم نهایی.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-reality.webp","url":"https://www.aparat.com/v/awb4vhu","embedUrl":"https://www.aparat.com/video/video/embed/videohash/awb4vhu/vt/frame"}},{"@type":"ListItem","position":12,"item":{"@type":"VideoObject","name":"جان دادن به ایده","description":"هر ایده، فرصتی برای خلق یک دنیای تازه است؛ هر فریم، آغاز یک داستان.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-revive.webp","url":"https://www.aparat.com/v/iyq5y2j","embedUrl":"https://www.aparat.com/video/video/embed/videohash/iyq5y2j/vt/frame"}},{"@type":"ListItem","position":13,"item":{"@type":"VideoObject","name":"چشم‌انداز تو، خلق من","description":"از یک ایده‌ی ساده تا تجربه‌ای سینمایی؛ معرفی کامل مسیر خلق یک ویدئو.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-vision.webp","url":"https://www.aparat.com/v/eil6gp4","embedUrl":"https://www.aparat.com/video/video/embed/videohash/eil6gp4/vt/frame"}},{"@type":"ListItem","position":14,"item":{"@type":"VideoObject","name":"معرفی Visuals by Hamed","description":"فیلم معرفی برند؛ از ایده تا خلق تجربه‌ی بصری با هوش مصنوعی.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-intro.webp","url":"https://www.aparat.com/v/ltm74cp","embedUrl":"https://www.aparat.com/video/video/embed/videohash/ltm74cp/vt/frame"}},{"@type":"ListItem","position":15,"item":{"@type":"VideoObject","name":"معرفی برند — نسخه‌ی موشن‌گرافیک","description":"نسخه‌ی تمام‌موشن‌گرافیک فیلم معرفی برند با تایپوگرافی متحرک.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-intro-mg.webp","url":"https://www.aparat.com/v/xik67pg","embedUrl":"https://www.aparat.com/video/video/embed/videohash/xik67pg/vt/frame"}},{"@type":"ListItem","position":16,"item":{"@type":"VideoObject","name":"بارون... بارررون | اندوه دل منتظر در باران (موزیک ویدیو)","description":"روایتی تصویری از انتظار، دلتنگی و امید؛ مردی تنها در زیر باران که سرانجام دلتنگی‌اش را به دعا می‌سپارد؛ با نگاهی به مفهوم دعای ندبه و تمنای ظهور. تولید موسیقی و تصویر با هوش مصنوعی، تدوین و روایت بصری.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-goldenrain.webp","url":"https://www.aparat.com/v/roy28f9","embedUrl":"https://www.aparat.com/video/video/embed/videohash/roy28f9/vt/frame"}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://visualsbyhamed.ir/#person","name":"Hamed Seifi","alternateName":"Visuals By Hamed","url":"https://visualsbyhamed.ir/","email":"mailto:visualsbyhamed@gmail.com","telephone":"+989109697567","jobTitle":"Motion Graphics & AI Video Producer","knowsLanguage":["fa","en"],"sameAs":["https://www.aparat.com/Visuals_By_HameD","https://www.instagram.com/visualsbyhamed","https://t.me/visualsbyhamed","https://eitaa.com/visualsbyhamed"]},{"@type":"WebSite","@id":"https://visualsbyhamed.ir/#website","url":"https://visualsbyhamed.ir/","name":"Visuals By Hamed","alternateName":"M.O.T.H — Melody Of The Heart","inLanguage":["fa","en"],"publisher":{"@id":"https://visualsbyhamed.ir/#person"}},{"@type":"ItemList","@id":"https://visualsbyhamed.ir/#work","name":"نمونه‌کارهای منتخب","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"VideoObject","name":"۱۳ رجب؛ میلاد امیرالمؤمنین، حضرت علی (ع) و روز پدر مبارک","description":"روایتی موسیقایی و تصویری از شب میلاد مولای متقیان، حضرت علی (ع)؛ تقدیم به جایگاه والای پدر و همهٔ پدرانی که حضورشان بزرگ‌ترین نعمت زندگی است.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-father.webp","url":"https://www.aparat.com/v/yjye42l","embedUrl":"https://www.aparat.com/video/video/embed/videohash/yjye42l/vt/frame"}},{"@type":"ListItem","position":2,"item":{"@type":"VideoObject","name":"تولدت مبارک کوچولوی دوست‌داشتنی | موزیک‌ویدئوی اختصاصی جشن یک‌سالگی","description":"روایتی شاد و دوست‌داشتنی از جشن یک‌سالگی؛ اولین تولد، شروع یک دنیای تازه از لبخندها، شیطنت‌ها و لحظه‌های فراموش‌نشدنی است.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-birthday.webp","url":"https://www.aparat.com/v/spd0jk4","embedUrl":"https://www.aparat.com/video/video/embed/videohash/spd0jk4/vt/frame"}},{"@type":"ListItem","position":3,"item":{"@type":"VideoObject","name":"You Made Me This Way (موزیک ویدیو)","description":"موزیک‌ویدیوی سینمایی با فضای تاریک، احساسی و دراماتیک برای ترانهٔ You Made Me This Way؛ تبدیل حس موسیقی به روایت تصویری با تولید تصویر و ویدئو با هوش مصنوعی، طراحی صحنه، تدوین و هماهنگی با موسیقی.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-youmademe.webp","url":"https://www.aparat.com/v/pyr5eo8","embedUrl":"https://www.aparat.com/video/video/embed/videohash/pyr5eo8/vt/frame"}},{"@type":"ListItem","position":4,"item":{"@type":"VideoObject","name":"سمنوی سبزی مارکت (تیزر تبلیغاتی)","description":"تیزر تبلیغاتی معرفی سمنوی خانگی سبزی مارکت؛ از ایده‌پردازی و طراحی فضای بصری تا تولید تصویر و ویدئو با هوش مصنوعی، جان‌بخشی به صحنه‌ها، ساخت موسیقی و تدوین.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-samanu.webp","url":"https://www.aparat.com/v/wmzw8ff","embedUrl":"https://www.aparat.com/video/video/embed/videohash/wmzw8ff/vt/frame"}},{"@type":"ListItem","position":5,"item":{"@type":"VideoObject","name":"فلافل سلف‌سرویس (تیزر تبلیغاتی)","description":"تیزر تبلیغاتی معرفی ایدهٔ فلافل سلف‌سرویس؛ جایی که مشتری فلافل‌ها، مخلفات و سس را خودش انتخاب می‌کند. تولید با تصاویر هوش مصنوعی، طراحی صدا و تدوین.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-falafel.webp","url":"https://www.aparat.com/v/sxumy19","embedUrl":"https://www.aparat.com/video/video/embed/videohash/sxumy19/vt/frame"}},{"@type":"ListItem","position":6,"item":{"@type":"VideoObject","name":"ای ایران — سرزمین ریشه‌ها (موزیک ویدیو)","description":"روایتی حماسی با حال‌وهوای موسیقی سنتی ایرانی و تصاویری از شکوه معماری تخت جمشید؛ تولید موسیقی و تصویر با هوش مصنوعی و تدوین و موشن‌گرافیک.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-persepolis-v2.webp","url":"https://www.aparat.com/v/lghjbt7","embedUrl":"https://www.aparat.com/video/video/embed/videohash/lghjbt7/vt/frame"}},{"@type":"ListItem","position":7,"item":{"@type":"VideoObject","name":"M.O.T.H — نوای دل (موزیک ویدیو)","description":"اولین موزیک ویدیوی برند Visuals By Hamed؛ روایتِ تصویریِ ترانهٔ «نوای دل»: خونه‌ای که با رفتنِ تو ساکت شد، عکسی که هنوز نگاهش می‌کنم و دلی که هنوز به اسمِ تو گیره؛ با تصاویر هوش مصنوعی، تدوین ریتمیک و امضای طلایی پروانهٔ M.O.T.H.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-melody.webp","url":"https://www.aparat.com/v/anibjia","embedUrl":"https://www.aparat.com/video/video/embed/videohash/anibjia/vt/frame"}},{"@type":"ListItem","position":8,"item":{"@type":"VideoObject","name":"سبزی مارکت","description":"روایتی تصویری از تازگی و مسیر رسیدن محصولات تازه از مزرعه تا سفره.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-market.webp","url":"https://www.aparat.com/v/suw377q","embedUrl":"https://www.aparat.com/video/video/embed/videohash/suw377q/vt/frame"}},{"@type":"ListItem","position":9,"item":{"@type":"VideoObject","name":"فست‌فود","description":"تدوین خلاقانه، نماهای اشتهابرانگیز و حرکت دوربین؛ حس تازگی یک تجربه‌ی خوشمزه.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-fastfood.webp","url":"https://www.aparat.com/v/amp6ka1","embedUrl":"https://www.aparat.com/video/video/embed/videohash/amp6ka1/vt/frame"}},{"@type":"ListItem","position":10,"item":{"@type":"VideoObject","name":"دعای کمیل","description":"روایتی سینمایی و معنوی از دعای کمیل؛ بندگی، امید و آرامش در قاب تصویر.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-kumayl.webp","url":"https://www.aparat.com/v/goxv536","embedUrl":"https://www.aparat.com/video/video/embed/videohash/goxv536/vt/frame"}},{"@type":"ListItem","position":11,"item":{"@type":"VideoObject","name":"برگاموت — چای شمالی","description":"از ایده و سناریو با هوش مصنوعی تا تایپوگرافی متحرک و تدوین نهایی؛ طعم اصالت در قاب تصویر.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-tea.webp","url":"https://www.aparat.com/v/kku4s40","embedUrl":"https://www.aparat.com/video/video/embed/videohash/kku4s40/vt/frame"}},{"@type":"ListItem","position":12,"item":{"@type":"VideoObject","name":"LOVE","description":"سفری تصویری و مفهومی به دنیای عشق، ایمان و مقاومت؛ داستانی پنهان در دل یک واژه.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-love.webp","url":"https://www.aparat.com/v/bia5i99","embedUrl":"https://www.aparat.com/video/video/embed/videohash/bia5i99/vt/frame"}},{"@type":"ListItem","position":13,"item":{"@type":"VideoObject","name":"از ایده تا واقعیت","description":"مسیر کامل خلق اثر — از جرقه‌ی اولیه‌ی ایده تا ساخت فیلم نهایی.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-reality.webp","url":"https://www.aparat.com/v/awb4vhu","embedUrl":"https://www.aparat.com/video/video/embed/videohash/awb4vhu/vt/frame"}},{"@type":"ListItem","position":14,"item":{"@type":"VideoObject","name":"جان دادن به ایده","description":"هر ایده، فرصتی برای خلق یک دنیای تازه است؛ هر فریم، آغاز یک داستان.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-revive.webp","url":"https://www.aparat.com/v/iyq5y2j","embedUrl":"https://www.aparat.com/video/video/embed/videohash/iyq5y2j/vt/frame"}},{"@type":"ListItem","position":15,"item":{"@type":"VideoObject","name":"چشم‌انداز تو، خلق من","description":"از یک ایده‌ی ساده تا تجربه‌ای سینمایی؛ معرفی کامل مسیر خلق یک ویدئو.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-vision.webp","url":"https://www.aparat.com/v/eil6gp4","embedUrl":"https://www.aparat.com/video/video/embed/videohash/eil6gp4/vt/frame"}},{"@type":"ListItem","position":16,"item":{"@type":"VideoObject","name":"معرفی Visuals by Hamed","description":"فیلم معرفی برند؛ از ایده تا خلق تجربه‌ی بصری با هوش مصنوعی.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-intro.webp","url":"https://www.aparat.com/v/ltm74cp","embedUrl":"https://www.aparat.com/video/video/embed/videohash/ltm74cp/vt/frame"}},{"@type":"ListItem","position":17,"item":{"@type":"VideoObject","name":"معرفی برند — نسخه‌ی موشن‌گرافیک","description":"نسخه‌ی تمام‌موشن‌گرافیک فیلم معرفی برند با تایپوگرافی متحرک.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-intro-mg.webp","url":"https://www.aparat.com/v/xik67pg","embedUrl":"https://www.aparat.com/video/video/embed/videohash/xik67pg/vt/frame"}},{"@type":"ListItem","position":18,"item":{"@type":"VideoObject","name":"بارون... بارررون | اندوه دل منتظر در باران (موزیک ویدیو)","description":"روایتی تصویری از انتظار، دلتنگی و امید؛ مردی تنها در زیر باران که سرانجام دلتنگی‌اش را به دعا می‌سپارد؛ با نگاهی به مفهوم دعای ندبه و تمنای ظهور. تولید موسیقی و تصویر با هوش مصنوعی، تدوین و روایت بصری.","thumbnailUrl":"https://visualsbyhamed.ir/assets/cover-goldenrain.webp","url":"https://www.aparat.com/v/roy28f9","embedUrl":"https://www.aparat.com/video/video/embed/videohash/roy28f9/vt/frame"}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#work" data-i="skip">پرش به نمونه‌کارها</a>
 
 <canvas id="rock" aria-hidden="true"></canvas>
-<div class="texture" aria-hidden="true" style="background-image:url('assets/texture.webp')"></div>
-<div class="lightfalls" aria-hidden="true">
-  <svg viewBox="0 0 1600 900" preserveAspectRatio="none" focusable="false">
-    <defs>
-      <linearGradient id="lfBodyG" gradientUnits="userSpaceOnUse" x1="690" y1="0" x2="1180" y2="0">
-        <stop offset="0" stop-color="#6D3301"/>
-        <stop offset=".26" stop-color="#904800"/>
-        <stop offset=".5" stop-color="#C07818"/>
-        <stop offset=".72" stop-color="#E8B84B"/>
-        <stop offset="1" stop-color="#8A5A14"/>
-      </linearGradient>
-      <linearGradient id="lfCoreG" gradientUnits="userSpaceOnUse" x1="690" y1="0" x2="1180" y2="0">
-        <stop offset="0" stop-color="#F6EE9D" stop-opacity=".25"/>
-        <stop offset=".3" stop-color="#FCEC8C"/>
-        <stop offset=".55" stop-color="#FFF7DE"/>
-        <stop offset=".8" stop-color="#F8E3A3"/>
-        <stop offset="1" stop-color="#F6EE9D" stop-opacity=".2"/>
-      </linearGradient>
-    </defs>
-    <!-- روبان اصلی: موج S مثل تصویر — از بالا (راست‌وسط) به پایین -->
-    <g class="lf-sway" opacity=".95">
-      <path class="lf-halo" vector-effect="non-scaling-stroke" d="M1040,-70 C990,120 780,180 770,340 C762,470 1090,470 1090,620 C1090,760 920,790 880,970"/>
-      <path class="lf-halo" vector-effect="non-scaling-stroke" opacity=".7" d="M1070,-70 C1020,130 810,210 800,360 C792,490 1120,490 1110,630 C1102,770 950,800 910,970"/>
-      <path class="lf-body" vector-effect="non-scaling-stroke" d="M1040,-70 C990,120 780,180 770,340 C762,470 1090,470 1090,620 C1090,760 920,790 880,970"/>
-      <path class="lf-glowcore" vector-effect="non-scaling-stroke" d="M1040,-70 C990,120 780,180 770,340 C762,470 1090,470 1090,620 C1090,760 920,790 880,970"/>
-      <path class="lf-core" vector-effect="non-scaling-stroke" d="M1040,-70 C990,120 780,180 770,340 C762,470 1090,470 1090,620 C1090,760 920,790 880,970"/>
-      <path class="lf-edge" vector-effect="non-scaling-stroke" d="M1070,-70 C1020,130 810,210 800,360 C792,490 1120,490 1110,630 C1102,770 950,800 910,970"/>
-      <path class="lf-edge" vector-effect="non-scaling-stroke" opacity=".6" d="M1012,-70 C966,115 756,172 748,330 C742,458 1058,456 1064,612 C1068,748 894,782 854,970"/>
-      <path class="lf-pulse" vector-effect="non-scaling-stroke" d="M1040,-70 C990,120 780,180 770,340 C762,470 1090,470 1090,620 C1090,760 920,790 880,970"/>
-      <path class="lf-pulse p2" vector-effect="non-scaling-stroke" d="M1070,-70 C1020,130 810,210 800,360 C792,490 1120,490 1110,630 C1102,770 950,800 910,970"/>
-    </g>
-    <!-- روبان پژواک: باریک و کم‌رنگ در سمت مقابل، مثل بازتاب دودزر -->
-    <g class="lf-sway s2" opacity=".6">
-      <path class="lf-halo" vector-effect="non-scaling-stroke" opacity=".8" d="M310,-70 C262,160 182,300 202,470 C222,640 332,690 362,840 C382,930 352,990 342,1030"/>
-      <path class="lf-body" vector-effect="non-scaling-stroke" opacity=".55" d="M310,-70 C262,160 182,300 202,470 C222,640 332,690 362,840 C382,930 352,990 342,1030"/>
-      <path class="lf-glowcore" vector-effect="non-scaling-stroke" opacity=".5" d="M310,-70 C262,160 182,300 202,470 C222,640 332,690 362,840 C382,930 352,990 342,1030"/>
-      <path class="lf-core" vector-effect="non-scaling-stroke" opacity=".5" d="M310,-70 C262,160 182,300 202,470 C222,640 332,690 362,840 C382,930 352,990 342,1030"/>
-      <path class="lf-pulse p3" vector-effect="non-scaling-stroke" d="M310,-70 C262,160 182,300 202,470 C222,640 332,690 362,840 C382,930 352,990 342,1030"/>
-    </g>
-  </svg>
-  <!-- جرقه‌ها و حباب‌های طلا — چیده‌شده دور مسیر روبان مثل تصویر -->
-  <i class="spk" style="--sx:56%;--sy:14%;--sr:3.2px;--sd:-1s"></i>
-  <i class="spk" style="--sx:63%;--sy:22%;--sr:2.6px;--sd:-3s"></i>
-  <i class="spk" style="--sx:50%;--sy:31%;--sr:3.6px;--sd:-2s"></i>
-  <i class="spk" style="--sx:59%;--sy:41%;--sr:2.8px;--st:6.5s;--sd:-4s"></i>
-  <i class="spk" style="--sx:65%;--sy:52%;--sr:3.4px;--sd:-2.5s"></i>
-  <i class="spk" style="--sx:53%;--sy:59%;--sr:2.6px;--st:7s;--sd:-6s"></i>
-  <i class="spk" style="--sx:48%;--sy:67%;--sr:4px;--sd:-1.5s"></i>
-  <i class="spk" style="--sx:57%;--sy:75%;--sr:3px;--st:6s;--sd:-5s"></i>
-  <i class="spk" style="--sx:52%;--sy:86%;--sr:3.4px;--sd:-3.5s"></i>
-  <i class="spk" style="--sx:61%;--sy:93%;--sr:2.8px;--st:7.5s;--sd:-7s"></i>
-  <i class="spk" style="--sx:44%;--sy:47%;--sr:2.4px;--st:7.2s;--sd:-3.2s"></i>
-  <i class="spk" style="--sx:70%;--sy:38%;--sr:2.2px;--st:6.8s;--sd:-5.4s"></i>
-  <i class="spk" style="--sx:19%;--sy:34%;--sr:2.6px;--st:8s;--sd:-4.5s"></i>
-  <i class="spk" style="--sx:80%;--sy:63%;--sr:3px;--st:8.5s;--sd:-6.5s"></i>
-  <i class="spk big" style="--sx:47%;--sy:24%;--sr:6px;--st:9s;--sd:-2s"></i>
-  <i class="spk big" style="--sx:66%;--sy:70%;--sr:6.5px;--st:10s;--sd:-8s"></i>
-  <i class="spk big" style="--sx:55%;--sy:80%;--sr:5px;--st:11s;--sd:-4s"></i>
-</div>
-<div class="aurora" aria-hidden="true"></div>
+<div class="texture" aria-hidden="true" style="background-image:url('assets/bg-goldenveins.webp')"></div>
 <div class="veil" aria-hidden="true"></div>
 <div class="glow-follow" id="glow" aria-hidden="true"></div>
 
@@ -690,6 +596,7 @@ html[dir="ltr"] #hero .hs-brand{direction:ltr}
     <h2><span data-i="work_h1">روایت ایده‌ها، در قاب تصویر.</span><span data-i="work_h2">هر پوستر یک پروژه‌ی کامل است.</span></h2>
     <p class="sub" data-i="work_sub">برای هر پروژه، دکمه‌ی «توضیحات و تماشا» را بزنید؛ ویدئو فقط با کلیک شما بارگذاری و پخش می‌شود.</p>
   </div>
+  <div class="cfbar" id="catBar" role="group" aria-label="دسته‌بندی نمونه‌کارها"></div>
   <div class="pgrid" id="projGrid"></div>
 </section>
 
@@ -827,80 +734,86 @@ const $=s=>document.querySelector(s);
 
 /* ═══ داده‌ی پروژه‌ها ═══ */
 const PROJECTS=[
- {cover:'cover-goldenrain',hash:'roy28f9',
+ {cover:'cover-father',hash:'yjye42l',k:'music',
+  fa:{"title": "۱۳ رجب؛ میلاد امیرالمؤمنین، حضرت علی (ع) و روز پدر مبارک", "cat": "موزیک ویدیو", "line": "روایتی موسیقایی و تصویری از شب میلاد مولای متقیان، حضرت علی (ع)؛ تقدیم به جایگاه والای پدر و همهٔ پدرانی که حضورشان بزرگ‌ترین نعمت زندگی است.", "full": "بعضی نام‌ها فقط یک اسم نیستند؛ ریشه در عشق، معرفت، شجاعت و بزرگی دارند... این اثر، روایتی موسیقایی و تصویری از شب میلاد مولای متقیان، حضرت علی (ع) است؛ بهانه‌ای برای جشن گرفتن نامی که همیشه در قلب عاشقان زنده است و یادآور جایگاه والای پدر، مهربانی و تکیه‌گاه بودن اوست. تقدیم به تمام پدرانی که حضورشان بزرگ‌ترین نعمت زندگی است و به همه کسانی که نام و یاد حضرت علی (ع) را در دل دارند. میلاد حضرت علی (ع) و روز پدر مبارک باد. تولید و خلق اثر: Visuals by Hamed — ایده‌پردازی | ساخت موسیقی و محتوای بصری | تدوین — وب‌سایت: https://visualsbyhamed.ir"},
+  en:{"title": "13 Rajab — Birth of Imam Ali (as) & Father's Day", "cat": "Music Video", "line": "A musical-visual narrative of the night of Imam Ali's (as) birth — honoring the noble place of fathers, whose presence is life's greatest blessing.", "full": "Some names are not just names; their roots run deep in love, insight, courage and greatness... This work is a musical and visual narrative of the night of the birth of Imam Ali (as), the Commander of the Faithful — a reason to celebrate a name that has always lived in the hearts of those who love him, and a reminder of the noble place of the father: his kindness, and his role as the pillar one leans on. Dedicated to all fathers whose presence is life's greatest blessing, and to everyone who keeps the name and memory of Imam Ali (as) in their heart. Happy birth of Imam Ali (as), and Happy Father's Day. Production: Visuals by Hamed — ideation | music & visual content creation | editing — website: https://visualsbyhamed.ir"}},
+ {cover:'cover-birthday',hash:'spd0jk4',k:'music',
+  fa:{"title": "تولدت مبارک کوچولوی دوست‌داشتنی | موزیک‌ویدئوی اختصاصی جشن یک‌سالگی", "cat": "موزیک ویدیو", "line": "روایتی شاد و دوست‌داشتنی از جشن یک‌سالگی؛ اولین تولد، شروع یک دنیای تازه از لبخندها، شیطنت‌ها و لحظه‌های فراموش‌نشدنی است.", "full": "هر تولدی یک خاطره شیرین است؛ اما اولین تولد، شروع یک دنیای تازه از لبخندها، شیطنت‌ها و لحظه‌های فراموش‌نشدنی است. این موزیک‌ویدئو روایتی شاد و دوست‌داشتنی از جشن یک‌سالگی یک کوچولوی بامزه است؛ با همراهی مادر، موسیقی شاد، لحظه‌های شیرین کیک‌بازی و کلی حس خوب. این اثر با کمک هوش مصنوعی و با ایده‌پردازی، طراحی صحنه‌ها، تولید تصاویر، جان‌بخشی به تصاویر، تدوین و تایپوگرافی ساخته شده است. ساخته‌شده توسط: Visuals by Hamed — ایده‌پردازی | موشن گرافیک | ساخت تیزر تبلیغاتی | تدوین — وب‌سایت: https://visualsbyhamed.ir"},
+  en:{"title": "Happy Birthday, Little One — Custom First-Birthday Music Video", "cat": "Music Video", "line": "A joyful, heart-warming music video of a first birthday — where a whole new world of smiles, playfulness and unforgettable moments begins.", "full": "Every birthday is a sweet memory; but the first birthday is the start of a whole new world of smiles, playfulness and unforgettable moments. This music video is a joyful, lovable telling of a cute little one's first-birthday party — with mom by their side, happy music, sweet cake-time moments and lots of good vibes. The piece was created with the help of AI: ideation, scene design, image generation, bringing the stills to life, editing and typography. Made by Visuals by Hamed — ideation | motion graphics | teaser production | editing. Website: https://visualsbyhamed.ir"}},
+ {cover:'cover-goldenrain',hash:'roy28f9',k:'music',
   fa:{title:'بارون... بارررون',cat:'موزیک ویدیو',line:'روایتی مذهبی و احساسی از دلتنگیِ یک منتظر در زیر باران؛ تمنای ظهور مولای مهربانی‌ها، امام زمان (عج).',
       full:'گاهی باران فقط از آسمان نمی‌بارد؛ گاهی بغضی است که راهی جز باریدن پیدا نمی‌کند. «بارون... بارررون» روایت مردی است تنها در میان هیاهوی این روزگار؛ دلی بی‌قرار که در جست‌وجوی نشانی از مولای خویش، از فراموشی، غفلت و دوری می‌گوید و در نهایت، تمام دلتنگی‌اش را به دعا می‌سپارد. این اثر، روایتی تصویری از انتظار، دلتنگی و امید است؛ با نگاهی به مفهوم دعای ندبه و تمنای ظهور. ایده‌پردازی، تدوین و تولید محتوای بصری: Visuals By Hamed؛ موسیقی و آواز با هوش مصنوعی تولید شده‌اند و تصاویر بارانیِ سینمایی، رنگ‌سازی تیره و تدوین ریتمیک، حال‌وهوای خلوت و دعا را روی پرده می‌آورند. اللَّهُمَّ عَجِّلْ لِوَلِيِّكَ الْفَرَج — امیدوارم این روایت، لحظه‌ای شما را به یاد آن انتظار عمیق و دعای همیشگی بیندازد.'},
   en:{title:'Baroon... Baroon (Rain... Rain)',cat:'Music Video',line:'A spiritual, emotional music video — the longing of a waiting soul in the rain, a prayer for the reappearance of Imam Mahdi (aj).',
       full:'Sometimes rain is not just water falling from the sky — sometimes it is a grief that can only find its way as tears. "Baroon... Baroon" tells of a man alone amid the noise of these days: a restless heart searching for a sign of its Master, speaking of forgetting, heedlessness and separation, until it finally entrusts all its longing to a prayer. A visual narrative of waiting, longing and hope, looking toward the meaning of Du\'a Nudba and the awaited reappearance. Ideation, editing and visual production: Visuals By Hamed; music and vocals are AI-generated, and the cinematic rainy frames, dark colour grading and rhythm-driven editing carry the mood of prayer and solitude onto the screen. Allahumma ajjil li-waliyyikal-faraj — may this piece remind you, for one moment, of that deep waiting and that ever-present prayer.'}},
- {cover:'cover-youmademe',hash:'pyr5eo8',
+ {cover:'cover-youmademe',hash:'pyr5eo8',k:'music',
   fa:{title:'You Made Me This Way',cat:'موزیک ویدیو',line:'تجربه‌ای سینمایی با فضای تاریک و احساسی؛ تبدیل حس موسیقی به روایت تصویری.',
       full:'این موزیک‌ویدیو یک تجربه بصری سینمایی با فضایی تاریک، احساسی و دراماتیک است که با کمک هوش مصنوعی و خلاقیت در طراحی صحنه، ساخت تصاویر متحرک و تدوین ساخته شده است. در این پروژه تلاش کردم حس و فضای موسیقی را به یک روایت تصویری تبدیل کنم؛ از طراحی فضاهای سینمایی و شخصیت‌پردازی بصری گرفته تا هماهنگی حرکات خواننده با موسیقی و اجرای نهایی. عنوان موسیقی: You Made Me This Way؛ مدت‌زمان: ۳ دقیقه و ۲۰ ثانیه؛ سبک بصری: سینمایی، تاریک و احساسی؛ تکنیک تولید: تولید ویدئو با کمک هوش مصنوعی. ایده‌پردازی و طراحی کانسپت، طراحی صحنه‌ها و تصاویر سینمایی، تبدیل تصاویر به ویدئو، و تدوین و هماهنگ‌سازی تصویر با موسیقی، همه در یک پک کنار هم آمده‌اند. اگر خواننده، آهنگ‌ساز یا صاحب یک پروژه موسیقی هستید و برای آهنگ خود به یک موزیک‌ویدیوی متفاوت نیاز دارید، می‌توانید برای همکاری با من در ارتباط باشید.'},
   en:{title:'You Made Me This Way',cat:'Music Video',line:'A cinematic, dark and emotional music video — the feel of the song turned into a visual narrative.',
       full:'A cinematic visual experience with a dark, emotional and dramatic mood, built with the help of AI and creativity in scene design, moving-image production and editing. In this project I turned the feel of the music into a visual narrative — from designing cinematic spaces and visual character work to matching the singer\'s movements with the music and the final performance. Track: You Made Me This Way; length: 3 min 20 sec; visual style: cinematic / dark emotional; production technique: AI-assisted video production. Ideation and concept design, cinematic scene and image design, image-to-video conversion, and editing synchronized with the music all came together in one package. If you are a singer, composer or music project owner looking for a different kind of music video for your song, I would love to hear about it.'}},
- {cover:'cover-samanu',hash:'wmzw8ff',
+ {cover:'cover-samanu',hash:'wmzw8ff',k:'commercial',
   fa:{title:'سمنوی سبزی مارکت',cat:'تیزر تبلیغاتی',line:'از یک محصول ساده تا یک روایت تبلیغاتی جذاب؛ تیزر معرفی سمنوی خانگی سبزی مارکت.',
       full:'هر اثر خلاقانه با یک ایده شروع می‌شود. در این پروژه تلاش کردم با ترکیب ایده‌پردازی، تصویرسازی، هوش مصنوعی، موسیقی و تدوین، یک محصول ساده را به یک روایت تبلیغاتی جذاب و دیدنی تبدیل کنم. این تیزر تبلیغاتی برای معرفی سمنوی خانگی سبزی مارکت ساخته شده؛ از شکل‌گیری ایده و طراحی فضای بصری تا تولید تصاویر، جان‌بخشی به صحنه‌ها، ساخت موسیقی و تدوین نهایی. ایده‌پردازی و داستان‌پردازی، طراحی شخصیت و ساخت فضای بصری، تولید تصویر و ویدئو با هوش مصنوعی، ساخت تیزرهای تبلیغاتی، موشن‌گرافیک و هدایت حرکت‌ها، و طراحی صدا، تدوین و اصلاح رنگ، همه در این پروژه کنار هم آمده‌اند. نگاه من به هوش مصنوعی، استفاده از آن به‌عنوان ابزاری برای گسترش خلاقیت انسانی است؛ نه جایگزینی برای نگاه و ایده‌های انسانی. هدف من تبدیل ایده‌ها به تجربه‌های بصری منحصربه‌فرد است.'},
   en:{title:'Samanu — Sabzi Market',cat:'Commercial Teaser',line:'From a simple product to an engaging commercial story — a teaser for Sabzi Market\'s homemade samanu.',
       full:'Every creative work starts with an idea. In this project I set out to turn a simple product into an engaging, watchable commercial story by combining ideation, illustration, AI, music and editing. This commercial teaser was made to introduce Sabzi Market\'s homemade samanu — from shaping the idea and designing the visual space to producing the images, bringing the scenes to life, composing the music and the final edit. Ideation and storytelling, character design and world-building, AI image and video production, teaser creation, motion graphics and movement direction, plus sound design, editing and color grading — all came together in this project. To me, AI is a tool for expanding human creativity, not a replacement for human vision and ideas. My goal is to turn ideas into unique visual experiences.'}},
- {cover:'cover-falafel',hash:'sxumy19',
+ {cover:'cover-falafel',hash:'sxumy19',k:'commercial',
   fa:{title:'فلافل سلف‌سرویس',cat:'تیزر تبلیغاتی',line:'وقتی انتخاب با خودته؛ تیزر معرفی ایدهٔ سلف‌سرویس فلافل با تصاویر هوش مصنوعی.',
       full:'وقتی انتخاب با خودته، هر ساندویچ می‌تواند دقیقاً همان چیزی باشد که دوست داری. این تیزر تبلیغاتی برای معرفی ایدهٔ «فلافل سلف‌سرویس» طراحی و تولید شده؛ جایی که مشتری تعداد فلافل‌ها، مخلفات و سس موردعلاقه‌اش را خودش انتخاب می‌کند. ایده‌پردازی، تولید تصاویر و ویدئو با هوش مصنوعی، طراحی صدا و تدوین در یک پک کنار هم آمده‌اند تا حس انتخاب آزاد و دلساز، در قابی گرم و اشتها برانگیز روایت شود.'},
   en:{title:'Falafel Self-Service',cat:'Commercial Teaser',line:'The choice is yours — an AI-crafted teaser for a self-service falafel concept.',
       full:'"The choice is yours — every sandwich can be exactly what you like." A commercial teaser designed and produced for a self-service falafel concept, where the customer picks their own number of falafel balls, toppings and sauce. Concepting, AI image and video generation, sound design and editing came together in one package, turning the feeling of free, satisfying choice into a warm, appetizing frame.'}},
- {cover:'cover-persepolis',hash:'lghjbt7',
+ {cover:'cover-persepolis',hash:'lghjbt7',k:'music',
   fa:{title:'ای ایران — سرزمین ریشه‌ها',cat:'موزیک ویدیو',line:'روایتی حماسی با حال‌وهوای موسیقی سنتی ایرانی و شکوه معماری تخت جمشید.',
       full:'یک اثر موسیقایی با الهام از هویت، تاریخ و شکوه ایران؛ روایتی حماسی با حال‌وهوای موسیقی سنتی ایرانی و تصاویری برگرفته از معماری باشکوه تخت جمشید. این ویدیو با هدف تلفیق موسیقی، تصویر و روایت بصری ساخته شده است؛ تلاشی برای بازآفرینی حس غرور، اصالت و پیوند با ریشه‌های سرزمینمان. موسیقی و آواز با هوش مصنوعی تولید شده‌اند، تصاویر با هوش مصنوعی ساخته و پردازش شده‌اند و تدوین و موشن‌گرافیک همه را به یک روایت یکپارچه تبدیل می‌کند.'},
   en:{title:'Iran — Land of Roots',cat:'Music Video',line:'An epic narrative in the spirit of traditional Persian music, amid the grandeur of Persepolis.',
       full:'A musical work inspired by the identity, history and glory of Iran: an epic narrative in the spirit of traditional Persian music, with visuals drawn from the magnificent architecture of Persepolis. The video was made to fuse music, image and visual storytelling into one piece — an attempt to recreate the feeling of pride, authenticity and connection to the roots of our land. Music and vocals are AI-generated, visuals are AI-generated and processed, and the edit and motion graphics bind it all into one unified narrative.'}},
- {cover:'cover-melody',hash:'anibjia',
+ {cover:'cover-melody',hash:'anibjia',k:'music',
   fa:{title:'M.O.T.H — نوای دل',cat:'موزیک ویدیو',line:'اولین موزیک ویدیوی برند؛ روایتِ تصویریِ ترانه: خونه‌ای که با رفتنِ تو ساکت شد و عکسی که هنوز نگاهش می‌کنم.',full:'«M.O.T.H — Melody Of The Heart» یا «نوای دل»، امضای هنری برند Visuals By Hamed است؛ این‌بار همین امضا در قالب اولین موزیک ویدیوی کامل برند جان گرفته است. ویدیو، روایتِ تصویریِ همان ترانه است: خونه‌ای که با رفتنِ تو ساکت می‌شود؛ هر چیزی که با هم ساخته بودیم و با رفتنت خراب شد؛ و عکسی که هنوز نگاهش می‌کنم، با خاطراتی که شب و روز صداش می‌کنم. «گفتی فراموشت کنم؛ مگه می‌شه؟» دلی که هنوز به اسمِ تو گیره، در هر قاب نفس می‌کشد: تو سهم من از عشق نبودی، ولی بدون، بعدِ تو هیچ‌کسی شبیهِ تو نمی‌شود. تصاویر با هوش مصنوعی و براساس حال‌وهوای همین ترانه ساخته شده‌اند و تدوین ریتمیک و رنگ‌سازی گرم، همان حسرت و آرزوی «کاش یه شب دوباره برگردی» را روی پرده می‌آورد. این اثر، گوشه‌ی تازه‌ای از دنیای M.O.T.H است؛ جایی که صدا و تصویر با هم، «نوای دل» را روایت می‌کنند.'},
   en:{title:'M.O.T.H — Melody of the Heart',cat:'Music Video',line:'My first brand music video — the song told in images: the house that went silent after you left, and the photograph I still return to.',full:'"M.O.T.H — Melody Of The Heart" is the artistic signature of the Visuals By Hamed brand; this time that signature comes to life as the brand\'s first full music video. The video is a visual telling of the song itself: the house that falls silent after you leave; everything we built that came apart with your leaving; and the photograph I still look at, with the memories I call on night and day. "You said forget me — how could I?" A heart still caught on your name breathes through every frame: you were never my share of love, but know that after you, no one will ever feel like you to me. The visuals are AI-generated in step with the song\'s mood, and rhythm-driven editing with warm colour grading carries that quiet longing — the wish that "one night you\'d come back and say you miss me too" — onto the screen. This piece opens a new corner of the M.O.T.H world, where sound and image tell the "melody of the heart" together.'}},
- {cover:'cover-market',hash:'suw377q',
+ {cover:'cover-market',hash:'suw377q',k:'commercial',
   fa:{title:'سبزی مارکت',cat:'تیزر تبلیغاتی',line:'روایتی تصویری از تازگی و مسیر رسیدن محصولات تازه از مزرعه تا سفره.',
       full:'هر ایده، فرصتی برای خلق یک تصویر متفاوت است. روایتی تصویری از تازگی، کیفیت و مسیر رسیدن محصولات تازه از مزرعه تا سفره. از ایده‌پردازی و طراحی فضای بصری تا تدوین و اجرای نهایی؛ با ترکیب تصاویر، نور، حرکت و جزئیات، یک تجربه‌ی بصری جذاب خلق شده است. هر قاب، بخشی از یک داستان است.'},
   en:{title:'Fresh Market',cat:'Commercial Teaser',line:'A visual narrative of freshness — the journey of fresh produce from farm to table.',
       full:'Every idea is a chance to create a different image. A visual narrative of freshness, quality and the journey fresh produce takes from farm to table. From concept and visual design to the final edit — combining imagery, light, motion and detail into one engaging visual experience. Every frame is a piece of a story.'}},
- {cover:'cover-fastfood',hash:'amp6ka1',
+ {cover:'cover-fastfood',hash:'amp6ka1',k:'commercial',
   fa:{title:'فست‌فود',cat:'تیزر تبلیغاتی فست‌فود',line:'تدوین خلاقانه، نماهای اشتهابرانگیز و حرکت دوربین؛ حس تازگی یک تجربه‌ی خوشمزه.',
       full:'در این پروژه، با تدوین خلاقانه، نماهای اشتهابرانگیز، افکت‌های صوتی و حرکت دوربین، حس تازگی و جذابیت یک تجربه‌ی خوشمزه به تصویر کشیده شده است. از صدای هیجان‌انگیز گریل‌شدن برگر تا جزئیات یک برگر تازه و واکنش واقعی مشتری؛ هر نما بخشی از داستان این تیزر تبلیغاتی است. اجرا: ایده‌پردازی، تدوین و طراحی روایت بصری.'},
   en:{title:'Fast Food',cat:'Fast-Food Commercial',line:'Creative editing, appetite-appealing shots and camera movement — the feel of a delicious experience.',
       full:'Creative editing, mouth-watering shots, sound effects and camera movement capture the freshness and appeal of a delicious experience. From the exciting sound of the sizzling grill to the details of a fresh burger and a customer\'s real reaction — every shot is part of this commercial teaser\'s story. Role: concept, editing and visual storytelling.'}},
- {cover:'cover-kumayl',hash:'goxv536',
+ {cover:'cover-kumayl',hash:'goxv536',k:'cinematic',
   fa:{title:'دعای کمیل',cat:'روایت سینمایی و فرهنگی',line:'روایتی سینمایی و معنوی از دعای کمیل؛ بندگی، امید و آرامش در قاب تصویر.',
       full:'این اثر، پروژه‌ای تصویری با محوریت فضای معنوی و مفاهیم عمیق دعای کمیل است که با نگاهی سینمایی به تصویر کشیده شده است: پیرمردی در فضای آرام مسجد و بر روی سجاده به نیایش مشغول است و قرآن کریم و فضای روحانی مسجد، عناصر اصلی شکل‌دهنده‌ی روایت بصری‌اند؛ صوت عربی دعای کمیل حال‌وهوای اثر را همراهی می‌کند. هدف: خلق فضایی تأمل‌برانگیز و انتقال حس بندگی، امید، آرامش و ارتباط انسان با پروردگار. زبان اثر: انگلیسی — صوت: دعای کمیل به زبان عربی.'},
   en:{title:'Du\'a Kumayl',cat:'Cinematic & Cultural Narrative',line:'A cinematic, spiritual retelling of Du\'a Kumayl — devotion, hope and inner peace in image and voice.',
       full:'A visual piece centred on the spiritual depth of Du\'a Kumayl, told with a cinematic eye: an elderly man in prayer on his mat inside a calm mosque, with the Holy Quran and the mosque\'s spiritual atmosphere shaping the narrative, accompanied by the Arabic recitation of the prayer. The goal: a contemplative space conveying devotion, hope, peace and the human connection with God through image and sound. Language: English narration · Audio: Du\'a Kumayl in Arabic.'}},
- {cover:'cover-tea',hash:'kku4s40',
+ {cover:'cover-tea',hash:'kku4s40',k:'commercial',
   fa:{title:'برگاموت — چای شمالی',cat:'تیزر تبلیغاتی برند چای',line:'از ایده و سناریو با هوش مصنوعی تا تایپوگرافی متحرک و تدوین نهایی؛ طعم اصالت در قاب تصویر.',
       full:'در این پروژه، با ترکیب خلاقیت و ابزارهای هوش مصنوعی، روایتی تصویری متفاوت برای برند چای شمالی «برگاموت» خلق شده است: از ایده‌پردازی و طراحی ساختار سناریو با کمک هوش مصنوعی، تا ساخت تصاویر، تبدیل تصویر به ویدئو و تدوین و یکپارچه‌سازی نماها. تایپوگرافی و نوشته‌های متحرک در After Effects و تدوین نهایی در Premiere Pro اجرا شده است.'},
   en:{title:'Bargamut Tea',cat:'Brand Commercial',line:'From AI-assisted concept and scenario to motion typography and final edit — the taste of authenticity, framed.',
       full:'A different visual narrative for the northern-Iran tea brand Bargamot, built by combining creativity with AI tools: from concept and scenario structure developed with AI assistance, to image generation, image-to-video conversion, and finally editing and unifying the shots. Animated typography was crafted in After Effects; the final edit was assembled in Premiere Pro.'}},
- {cover:'cover-love',hash:'bia5i99',
+ {cover:'cover-love',hash:'bia5i99',k:'cinematic',
   fa:{title:'LOVE',cat:'روایت مفهومی',line:'سفری تصویری و مفهومی به دنیای عشق، ایمان و مقاومت؛ داستانی پنهان در دل یک واژه.',
       full:'عشق... واژه‌ای که همه آن را می‌شناسیم؛ اما آیا تا به حال به معنای عمیق‌تر آن فکر کرده‌ایم؟ این اثر، سفری تصویری و مفهومی به دنیای عشق، ایمان و مقاومت است؛ روایتی درباره‌ی رابطه‌ی انسان با خدا، جایی که ایمان تنها به ترس یا اطاعت محدود نمی‌شود، بلکه می‌تواند از عشقی عمیق میان عاشق و محبوب سرچشمه بگیرد. شاید راز ماجرا در بی‌ترس بودن نباشد؛ شاید راز در شناختن کسی باشد که شایسته‌ی ترسیدن است... و کسی که شایسته‌ی عشق ورزیدن.'},
   en:{title:'LOVE',cat:'Conceptual Narrative',line:'A conceptual journey into love, faith and resilience — a story hidden within a single word.',
       full:'Love... a word we all know — but have we ever thought about its deeper meaning? This piece is a visual, conceptual journey into love, faith and resilience: the relationship between a human being and God, where faith is not limited to fear or obedience but can grow from a deep love between lover and Beloved. Sometimes love demands standing, effort and loyalty. Perhaps the secret is not being fearless — perhaps the secret is knowing who is worth fearing... and who is worth loving.'}},
- {cover:'cover-reality',hash:'awb4vhu',
+ {cover:'cover-reality',hash:'awb4vhu',k:'brand',
   fa:{title:'از ایده تا واقعیت',cat:'شوریل فرایند تولید',line:'مسیر کامل خلق اثر — از جرقه‌ی اولیه‌ی ایده تا ساخت فیلم نهایی.',
       full:'روایتی تصویری از تبدیل یک ایده‌ی ساده به یک فیلم جذاب؛ جایی که خلاقیت، تکنولوژی و هنر در کنار هم قرار می‌گیرند. از ایده‌پردازی و نگارش سناریو تا خلق تصاویر با هوش مصنوعی، جان‌بخشیدن به تصاویر، تولید صدا، تدوین، اصلاح رنگ و اجرای موشن‌گرافیک؛ تمام مراحل در قالب یک تجربه‌ی بصری منسجم و سینمایی به نمایش گذاشته شده است. با استفاده از هوش مصنوعی و ابزار ComfyUI، ایده‌ها به تصاویر و تصاویر به روایت‌های متحرک تبدیل می‌شوند. از ایده‌ی شما تا ساخت فیلم نهایی — بیایید ایده‌ها را به واقعیت تبدیل کنیم.'},
   en:{title:'From Idea to Reality',cat:'Production Reel',line:'The complete making-of journey — from the first spark of an idea to the final film.',
       full:'A visual narrative of turning a simple idea into an engaging film, where creativity, technology and art stand side by side. From concept and scriptwriting to AI-generated imagery, bringing stills to life, sound, editing, color grading and motion graphics — every stage is presented as one cohesive, cinematic experience. Using AI tools and ComfyUI, ideas become images and images become moving narratives. From your idea to the final film — let\'s bring ideas to reality.'}},
- {cover:'cover-revive',hash:'iyq5y2j',
+ {cover:'cover-revive',hash:'iyq5y2j',k:'brand',
   fa:{title:'جان دادن به ایده',cat:'شوریل فرایند تولید',line:'هر ایده، فرصتی برای خلق یک دنیای تازه است؛ هر فریم، آغاز یک داستان.',
       full:'هر ایده، فرصتی برای خلق یک دنیای تازه است. روایتی تصویری از تبدیل یک ایده‌ی ساده به یک فیلم جذاب؛ جایی که خلاقیت، تکنولوژی و هنر کنار هم قرار می‌گیرند. از ایده‌پردازی و نگارش سناریو تا خلق تصاویر با هوش مصنوعی، جان‌بخشیدن به تصاویر، تولید صدا، تدوین، اصلاح رنگ و اجرای موشن‌گرافیک؛ تمام مراحل در قالب یک تجربه‌ی بصری منسجم و سینمایی روایت شده است. در این مسیر، با هوش مصنوعی و ابزار ComfyUI، ایده‌ها به تصاویر و تصاویر به روایت‌های متحرک تبدیل می‌شوند. هر فریم، آغاز یک داستان است؛ هر حرکت، قدمی به سوی جان‌بخشیدن به یک ایده.'},
   en:{title:'Breathing Life into Ideas',cat:'Production Reel',line:'Every idea is a chance to create a new world — narrating the journey from idea to film.',
       full:'Every idea is a chance to create a fresh new world. A visual narrative of turning a simple idea into an engaging film — where creativity, technology and art meet. From concept and scriptwriting to AI-generated imagery, bringing stills to life, sound design, editing, color grading and motion graphics: the whole journey is told as one cohesive, cinematic visual experience. Here, AI and ComfyUI turn ideas into images, and images into moving narratives. Every frame begins a story; every motion is a step towards breathing life into an idea.'}},
- {cover:'cover-vision',hash:'eil6gp4',
+ {cover:'cover-vision',hash:'eil6gp4',k:'brand',
   fa:{title:'چشم‌انداز تو، خلق من',cat:'فیلم معرفی پورتفولیو',line:'از یک ایده‌ی ساده تا تجربه‌ای سینمایی؛ معرفی کامل مسیر خلق یک ویدئو.',
       full:'هر ویدئوی بزرگ از یک ایده شروع می‌شود. این اثر، روایتِ همین مسیر است: از ایده‌پردازی و نگارش سناریو تا تولید تصاویر با هوش مصنوعی، جان‌بخشیدن به تصاویر، تولید گفتار، تدوین و اصلاح رنگ و اجرای موشن‌گرافیک و زیرنویس. با ترکیب خلاقیت و فناوری هوش مصنوعی، ایده به یک تجربه‌ی بصری سینمایی تبدیل می‌شود؛ برای برند، محصول، تیزر تبلیغاتی یا ارائه‌ی کسب‌وکار. زبان اثر: انگلیسی.'},
   en:{title:'Your Vision, My Creation',cat:'Portfolio Promo Film',line:'From a single idea to a cinematic experience — the full journey of crafting a video.',
       full:'Every great video starts with an idea. This film narrates that very journey: from concept development and scriptwriting to AI-generated visuals, image-to-video animation, AI voiceover, editing and color grading, and motion graphics with subtitles. By combining creativity with AI technology, an idea becomes a cinematic visual experience — for a brand, product, advertisement or business presentation. Language: English.'}},
- {cover:'cover-intro',hash:'ltm74cp',
+ {cover:'cover-intro',hash:'ltm74cp',k:'brand',
   fa:{title:'معرفی Visuals by Hamed',cat:'فیلم معرفی برند',line:'از ایده تا خلق تجربه‌ی بصری؛ روایت سینمایی خودم و مسیر ساخت اثر با هوش مصنوعی.',
       full:'فیلم معرفی برند شخصی‌ام؛ جایی که خودم، مسیر کارم را روایت می‌کنم: از ایده‌پردازی و داستان‌پردازی تا طراحی شخصیت، تولید تصویر و ویدئو با هوش مصنوعی، حرکت‌ها، موشن‌گرافیک، طراحی صدا، تدوین و اصلاح رنگ. برداشت اصلی با دوربین ثابت و نورپردازی گرم استودیویی ضبط شده و جلوه‌ها — از لامپ ایده تا صحنه‌های فانتزی — با هوش مصنوعی ساخته و در تدوین به روایتی یکدست تبدیل شده‌اند. پایان‌بندی با پروانه‌ی طلایی M.O.T.H امضای برند را جا می‌اندازد.'},
   en:{title:'Visuals by Hamed — Brand Intro',cat:'Brand Introduction Film',line:'From idea to visual experience — my own cinematic story of how ideas come to life with AI.',
       full:'My personal brand introduction film, narrated by myself: from ideation and storytelling to character design, AI image and video generation, motion, graphics, sound design, editing and color grading. The base shot was filmed on a locked-off camera with warm studio lighting; the effects — from the glowing idea bulb to the fantasy scenes — were generated with AI and woven into one cohesive narrative in the edit. The golden M.O.T.H moth closes the film as the brand signature.'}},
- {cover:'cover-intro-mg',hash:'xik67pg',
+ {cover:'cover-intro-mg',hash:'xik67pg',k:'brand',
   fa:{title:'معرفی برند — نسخه‌ی موشن‌گرافیک',cat:'موشن‌گرافیک معرفی برند',line:'همان روایت، این‌بار تمام‌موشن‌گرافیک؛ تایپوگرافی متحرک با بافت کروم و طلایی برند.',
       full:'نسخه‌ی دوم فیلم معرفی؛ این‌بار به‌جای تصویر زنده، یک تجربه‌ی تمام‌موشن‌گرافیک: قایق کاغذی به‌عنوان استعاره‌ی سفر ایده، سر هولوگرافیک وایرفریم برای معرفی خدمات، تایپوگرافی متحرک فارسی با ورود خط‌به‌خط کلمات، و سرِ حکاکی‌شده برای مفهوم «ایده‌ی انسانی + هوش مصنوعی». بافت پس‌زمینه‌ی تیره‌ی سنگی، پروانه‌های کروم و کارت پایانی طلایی M.O.T.H، هویت بصری برند را در سراسر اثر یکدست نگه می‌دارند.'},
   en:{title:'Brand Intro — Motion Graphics Edition',cat:'Motion-Graphics Brand Film',line:'The same story, this time fully motion-graphic — kinetic Persian typography in a chrome-and-gold brand texture.',
@@ -939,16 +852,16 @@ fa:{
  m_watch:'مشاهده در آپارات',
  skip:'پرش به نمونه‌کارها',
  soc_ig:'اینستاگرام',soc_tg:'تلگرام',soc_et:'ایتا',soc_em:'ایمیل',soc_ph:'تلفن',soc_ap:'آپارات',
- nums:['۱','۲','۳','۴','۵','۶','۷','۸','۹','۱۰'],
+ nums:['۱','۲','۳','۴','۵','۶','۷','۸','۹','۱۰','۱۱','۱۲','۱۳','۱۴','۱۵','۱۶','۱۷','۱۸','۱۹','۲۰'],
  svc:[
   {icon:'image',title:'تصویر و کانسپت',items:['تولید تصویر با هوش مصنوعی','ایده‌پردازی و توسعه‌ی کانسپت','روایتگری بصری']},
   {icon:'video',title:'ویدئو و تیزر',items:['تولید ویدئو با هوش مصنوعی','تولید ویدئوی تبلیغاتی','ساخت تیزر']},
   {icon:'voice',title:'صدا و گفتار',items:['تولید صدا با هوش مصنوعی','طراحی و ترکیب صدا']},
   {icon:'post',title:'پس‌تولید',items:['تدوین ویدئو','اصلاح رنگ','موشن‌گرافیک','انیمیشن تایپوگرافی','پس‌تولید نهایی']}],
  steps:[
-  {t:'ایده و کانسپت خلاق',d:'توسعه‌ی ایده، سناریو و طراحی پرامپت',tool:'CHATGPT'},
+  {t:'ایده و کانسپت خلاق',d:'توسعه‌ی ایده، سناریو و طراحی پرامپت',tool:'هوش مصنوعی'},
   {t:'تولید تصویر با هوش مصنوعی',d:'خلق تصاویر سینمایی متناسب با پروژه',tool:'COMFYUI · FLUX · Z IMAGE TURBO'},
-  {t:'تبدیل تصویر به ویدئو',d:'ساخت شات‌های متحرک از تصاویر',tool:'COMFYUI · LTX 2.3'},
+  {t:'تبدیل تصویر به ویدئو',d:'ساخت شات‌های متحرک از تصاویر',tool:'LTX 2.5'},
   {t:'تدوین، رنگ و صدا',d:'مونتاژ شات‌ها، حذف اضافات، گریدینگ و LUT، افکت‌های صوتی و ووش بین صحنه‌ها',tool:'PREMIERE PRO'},
   {t:'خروجی میان‌پرده',d:'خروجی QuickTime برای تایپوگرافی و موشن‌گرافیک',tool:'QUICKTIME'},
   {t:'تایپوگرافی و موشن‌گرافیک',d:'انیمیشن تایپوگرافی و جلوه‌های بصری',tool:'AFTER EFFECTS'},
@@ -988,16 +901,16 @@ en:{
  m_watch:'Watch on Aparat',
  skip:'Skip to the work',
  soc_ig:'Instagram',soc_tg:'Telegram',soc_et:'Eitaa',soc_em:'Email',soc_ph:'Phone',soc_ap:'Aparat',
- nums:['1','2','3','4','5','6','7','8','9','10'],
+ nums:['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20'],
  svc:[
   {icon:'image',title:'Image & Concept',items:['AI Image Generation','Creative Concept Development','Visual Storytelling']},
   {icon:'video',title:'Video & Teasers',items:['AI Video Production','Promotional Video Production','Teaser Production']},
   {icon:'voice',title:'Voice & Sound',items:['AI Voice Generation','Sound Design & Mix']},
   {icon:'post',title:'Post-Production',items:['Video Editing','Color Grading','Motion Graphics','Typography Animation','Final Post']}],
  steps:[
-  {t:'Idea & Creative Concept',d:'Developing the idea, scenario and prompt design',tool:'CHATGPT'},
+  {t:'Idea & Creative Concept',d:'Developing the idea, scenario and prompt design',tool:'AI'},
   {t:'AI Image Generation',d:'Crafting cinematic visuals for the project',tool:'COMFYUI · FLUX · Z IMAGE TURBO'},
-  {t:'Image-to-Video Shots',d:'Creating motion shots from the stills',tool:'COMFYUI · LTX 2.3'},
+  {t:'Image-to-Video Shots',d:'Creating motion shots from the stills',tool:'LTX 2.5'},
   {t:'Edit, Color & Sound',d:'Shot assembly, cleanup, grading & LUTs, SFX and scene whooshes',tool:'PREMIERE PRO'},
   {t:'QuickTime Intermediate',d:'Export for typography & motion graphics in After Effects',tool:'QUICKTIME'},
   {t:'Typography & Motion',d:'Animated typography and visual effects',tool:'AFTER EFFECTS'},
@@ -1024,13 +937,39 @@ const IC={
 };
 const svg=(n,cls='i')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 
+/* ═══ بخش‌بندی نمونه‌کارها ═══ */
+const CATS=[
+ {k:'all',fa:'همه',en:'All'},
+ {k:'music',fa:'موزیک ویدیو',en:'Music Videos'},
+ {k:'commercial',fa:'تیزر تبلیغاتی',en:'Commercial Teasers'},
+ {k:'cinematic',fa:'روایت سینمایی و فرهنگی',en:'Cinematic & Cultural'},
+ {k:'brand',fa:'معرفی برند و فرایند',en:'Brand & Process'}];
+let curCat='all';
+const faN=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
+function renderCatBar(lang){
+  $('#catBar').innerHTML=CATS.map(c=>{
+    const n=c.k==='all'?PROJECTS.length:PROJECTS.filter(p=>p.k===c.k).length;
+    const on=curCat===c.k;
+    return `<button type="button" class="cfbtn${on?' on':''}" data-cat="${c.k}" aria-pressed="${on}">${c[lang]} <span class="cn">${lang==='fa'?faN(n):n}</span></button>`}).join('');
+}
+function applyCat(){
+  document.querySelectorAll('#projGrid .pcard').forEach(el=>{
+    el.style.display=(curCat==='all'||el.dataset.cat===curCat)?'':'none'});
+}
+$('#catBar').addEventListener('click',e=>{
+  const b=e.target.closest('.cfbtn');if(!b)return;
+  curCat=b.dataset.cat;
+  document.querySelectorAll('#catBar .cfbtn').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+  applyCat();
+});
+
 /* ═══ رندر ═══ */
 function render(lang){
   const t=D[lang];
   $('#projGrid').innerHTML=PROJECTS.map((p,i)=>{
-    const ex=lang==='fa'?`پروژه ${t.nums[i]}`:`Project ${i+1}`;
+    const ex=lang==='fa'?`پروژه ${t.nums[i]||(i+1)}`:`Project ${i+1}`;
     return `
-   <article class="pcard" data-reveal="card">
+   <article class="pcard" data-cat="${p.k||'other'}" data-reveal="card">
     <figure class="poster">
       <div class="pimg" data-cover="${p.cover}" role="img" aria-label="${p[lang].title}"></div>
       <figcaption class="pno-img"><span>${t.proj_cover}</span></figcaption>
@@ -1046,6 +985,7 @@ function render(lang){
       </div>
     </div>
    </article>`;}).join('');
+  renderCatBar(lang);applyCat();
   $('#svcGrid').innerHTML=t.svc.map(g=>`
    <div class="scard" data-reveal>
      <div class="shead2"><span class="wic">${svg(g.icon)}</span><h3>${g.title}</h3></div>
@@ -1231,7 +1171,7 @@ function paintRock(){
 paintRock();
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{paintRock();layoutTL();},250)});
 
-/* رودخانه‌ی نور طلایی در div.lightfalls با SVG+CSS اجرا می‌شود: بدون جاوااسکریپت، سبک و هماهنگ با پروانه */
+/* پس‌زمینه فقط تصویر Golden Veins است؛ افکت‌های متحرک نور حذف شدند (به درخواست ۱۴۰۵/۱۰/۰۳) */
 
 /* ═══ نور دنبال‌کننده + غبار ═══ */
 const glow=$('#glow');
@@ -1266,7 +1206,7 @@ if(!reduced){
 /* ═══ دارایی‌های ثابت سایت — بدون اسکن پوشه یا ذخیره‌سازی مرورگر ═══ */
 const ASSETS={
   moth:'assets/moth.webp',
-  texture:'assets/texture.webp',
+  texture:'assets/bg-goldenveins.webp',
   'cover-market':'assets/cover-market.webp',
   'cover-fastfood':'assets/cover-fastfood.webp',
   'cover-kumayl':'assets/cover-kumayl.webp',
@@ -1282,7 +1222,9 @@ const ASSETS={
   'cover-persepolis':'assets/cover-persepolis-v2.webp',
   'cover-youmademe':'assets/cover-youmademe.webp',
   'cover-samanu':'assets/cover-samanu.webp',
-  'cover-goldenrain':'assets/cover-goldenrain.webp'
+  'cover-goldenrain':'assets/cover-goldenrain.webp',
+  'cover-father':'assets/cover-father.webp',
+  'cover-birthday':'assets/cover-birthday.webp'
 };
 let coverMap=ASSETS;
 const coverIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{
