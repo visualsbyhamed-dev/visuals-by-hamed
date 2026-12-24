@@ -1091,37 +1091,64 @@ let tick=false;
 addEventListener('scroll',()=>{if(!tick){requestAnimationFrame(()=>{updateTL();topBtn();tick=false;});tick=true;}},{passive:true});
 
 /* ═══ مودال ویدئو ═══ */
-const vModal=$('#vModal'),mFrame=$('#mFrame'),mTitle=$('#mTitle'),mCat=$('#mCat'),mDesc=$('#mDesc'),mLink=$('#mLink');
-let lastFocus=null;
+const vModal=$('#vModal'),mTitle=$('#mTitle'),mCat=$('#mCat'),mDesc=$('#mDesc'),mLink=$('#mLink');
+const getFrame=()=>document.getElementById('mFrame');
+let lastFocus=null,modalPushed=false;
+function hideModalUI(){
+  vModal.hidden=true;
+  /* پلیر کامل تعویض می‌شود؛ با برداشتن iframe، رکوردهای تاریخچه‌ی خودش هم دور ریخته می‌شوند
+     تا history.back() مستقیم به رکورد مودال برسد و popstate صفحه‌ی اصلی روشن شود */
+  const old=document.getElementById('mFrame');
+  if(old){const fresh=old.cloneNode(false);fresh.removeAttribute('src');old.parentNode.replaceChild(fresh,old);}
+  document.body.style.overflow='';
+  if(lastFocus)lastFocus.focus();
+}
 document.addEventListener('click',e=>{
   const b=e.target.closest('.btn-gold');if(!b)return;
   const p=PROJECTS[+b.dataset.idx],lang=document.documentElement.lang;
   mTitle.textContent=p[lang].title;mCat.textContent=p[lang].cat;mDesc.textContent=p[lang].full;
   mLink.href=aparatPage(p.hash);
-  mFrame.src=embedURL(p.hash);
+  getFrame().src=embedURL(p.hash);
   lastFocus=b;vModal.hidden=false;
   document.body.style.overflow='hidden';$('#mClose').focus();
+  /* یک رکورد در تاریخچه ثبت می‌شود تا دکمه‌ی برگشت گوشی، مودال را ببندد نه اینکه از سایت خارج شود */
+  try{history.pushState({v:1},'');modalPushed=true;}catch(_){modalPushed=false;}
 });
-function closeModal(){
-  vModal.hidden=true;mFrame.src='';
-  document.body.style.overflow='';
-  if(lastFocus)lastFocus.focus();
+function closeModal(fromPop){
+  if(!vModal.hidden)hideModalUI();
+  if(fromPop){modalPushed=false;return;}
+  if(modalPushed){modalPushed=false;try{history.back();}catch(_){}}
 }
- $('#mClose').addEventListener('click',closeModal);
- $('#mBack').addEventListener('click',closeModal);
+$('#mClose').addEventListener('click',()=>closeModal(false));
+$('#mBack').addEventListener('click',()=>closeModal(false));
 
 /* ═══ منوی موبایل ═══ */
 const burger=$('#burger'),mnav=$('#mnav');
-let menuReturn=null;
+let menuReturn=null,menuPushed=false,menuNav=false;
 function toggleMenu(open){
   if(open===!mnav.hidden)return;
   mnav.hidden=!open;burger.setAttribute('aria-expanded',open);
   document.body.style.overflow=open?'hidden':'';
-  if(open){menuReturn=document.activeElement;const a=mnav.querySelector('a');if(a)a.focus();}
-  else if(menuReturn){menuReturn.focus();menuReturn=null;}
+  if(open){
+    menuReturn=document.activeElement;const a=mnav.querySelector('a');if(a)a.focus();
+    /* دکمه‌ی برگشت گوشی هم منو را می‌بندد */
+    try{history.pushState({m:1},'');menuPushed=true;}catch(_){menuPushed=false;}
+  }else{
+    if(menuReturn){menuReturn.focus();menuReturn=null;}
+    if(menuPushed&&!menuNav){menuPushed=false;try{history.back();}catch(_){menuPushed=false;}}
+    else menuPushed=false;
+    menuNav=false;
+  }
 }
 burger.addEventListener('click',()=>toggleMenu(mnav.hidden));
-document.querySelectorAll('.mlink').forEach(a=>a.addEventListener('click',()=>toggleMenu(false)));
+document.querySelectorAll('.mlink').forEach(a=>a.addEventListener('click',()=>{menuNav=true;toggleMenu(false);}));
+/* ═══ دکمه‌ی برگشت مرورگر/گوشی: بستن لایه‌ی باز به‌جای خروج از سایت ═══ */
+addEventListener('popstate',()=>{
+  if(!vModal.hidden)hideModalUI();
+  modalPushed=false;
+  if(!mnav.hidden){menuPushed=false;toggleMenu(false);}
+  else menuPushed=false;
+});
 /* ═══ حلقه‌ی فوکوس داخل مدال‌ها (Tab) + Escape ═══ */
 const FOCUSABLE='button:not([disabled]),[href],input,select,textarea,[tabindex]:not([tabindex="-1"])';
 function trapIn(box,e){
@@ -1134,7 +1161,7 @@ function trapIn(box,e){
 }
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
-    if(!vModal.hidden)closeModal();
+    if(!vModal.hidden)closeModal(false);
     if(!mnav.hidden)toggleMenu(false);
     return;
   }
